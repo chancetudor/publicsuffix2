@@ -5,7 +5,7 @@ SHELL := /bin/bash
 CARGO := cargo
 
 # Phony targets don't represent files
-.PHONY: all ci test lint fmt clippy clean
+.PHONY: all ci test lint fmt clippy parity clean
 
 # Default target: run all CI checks
 all: ci
@@ -36,3 +36,9 @@ clippy:
 clean:
 	@echo "--- Cleaning project ---"
 	$(CARGO) clean
+
+# Compare results with python-publicsuffix2 (pip install publicsuffix2==2.20191221).
+parity:
+	@echo "--- Comparing with python-publicsuffix2 ---"
+	$(CARGO) build --example parity
+	python3 tests/parity/compare.py
