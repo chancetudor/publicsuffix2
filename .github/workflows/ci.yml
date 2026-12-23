@@ -86,3 +86,30 @@ jobs:
 
       - name: Run clippy
         run: cargo clippy --all-targets --all-features -- -D warnings
+
+  parity:
+    name: Parity with python-publicsuffix2
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v4
+
+      - name: Install stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the Python library
+        run: pip install publicsuffix2==2.20191221
+
+      - name: Build the Rust helper
+        run: cargo build --example parity
+
+      - name: Compare results
+        run: python3 tests/parity/compare.py
